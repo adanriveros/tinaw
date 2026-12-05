@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>TINAW</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TINAW">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1F6F78">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icono-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  html,body{margin:0;height:100%;background:#1F6F78;overflow:hidden}
+  #carga{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #carga img{width:55%;max-width:260px}
+  #app{position:fixed;left:0;right:0;bottom:0;top:env(safe-area-inset-top);width:100%;
+       height:calc(100% - env(safe-area-inset-top));border:0;background:transparent}
+</style>
+</head>
+<body>
+<div id="carga"><img src="logo-blanco.png" alt="TINAW"></div>
+<iframe id="app" title="TINAW" allow="clipboard-read; clipboard-write"
+  src="https://script.google.com/macros/s/AKfycbzE3eN8_MOwCIQbSvyx5Hkn1zqn3BhAwPqSdAI3Nl3kctd2I4_1QqAQiL_tSsWDdZ4o/exec"></iframe>
+</body>
+</html>
