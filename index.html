@@ -24,5 +24,36 @@
 <div id="carga"><img src="logo-blanco.png" alt="TINAW"></div>
 <iframe id="app" title="TINAW" allow="clipboard-read; clipboard-write"
   src="https://script.google.com/macros/s/AKfycbzE3eN8_MOwCIQbSvyx5Hkn1zqn3BhAwPqSdAI3Nl3kctd2I4_1QqAQiL_tSsWDdZ4o/exec"></iframe>
+<script>
+/* Mantener sesión iniciada (v107): el iPhone borra lo que guarda la app adentro del iframe,
+   así que esta página guarda el token de sesión y se lo devuelve a la app cuando lo pide. */
+(function(){
+  var CLAVE = 'tinaw_token';
+  var marco = document.getElementById('app');
+  // Solo se aceptan mensajes que vienen de adentro de NUESTRO iframe (la app TINAW).
+  function esDeMiApp(w){
+    var mia = marco.contentWindow;
+    for (var i = 0; i < 6 && w; i++) {
+      if (w === mia) return true;
+      if (w === window) return false;
+      try { w = w.parent; } catch (e) { return false; }
+    }
+    return false;
+  }
+  window.addEventListener('message', function(ev){
+    if (window.top !== window) return;   // si alguien mete esta página adentro de otra, no contesta
+    if (!/^https:\/\/[a-z0-9.-]+\.googleusercontent\.com$/.test(ev.origin)) return;
+    if (!esDeMiApp(ev.source)) return;
+    var d = ev.data || {};
+    if (d.tipo === 'guardar') {
+      try { d.token ? localStorage.setItem(CLAVE, String(d.token)) : localStorage.removeItem(CLAVE); } catch (e) {}
+    } else if (d.tipo === 'pedir') {
+      var t = null;
+      try { t = localStorage.getItem(CLAVE); } catch (e) {}
+      ev.source.postMessage({ tipo: 'token', token: t || '' }, ev.origin);
+    }
+  });
+})();
+</script>
 </body>
 </html>
